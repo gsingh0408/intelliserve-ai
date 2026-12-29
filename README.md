@@ -115,3 +115,6 @@ FAISS · ChromaDB · Google Gemini API · Pydantic · LangChain · LangGraph · 
 ## Data note
 Reviews are not redistributed in this repo; notebook 01 re-collects them with `google-play-scraper`.
 Policy documents belong to their owners and are not included.
+
+DEMO_URL = "https://intelliserve-ai.streamlit.app"
+
