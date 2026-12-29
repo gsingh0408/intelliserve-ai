@@ -1,0 +1,115 @@
+{
+  "pricing": {
+    "name": "Pricing & charges",
+    "description": "Cost complaints: too expensive, hidden taxes or fees, different prices for different customers, cancellation charges, refunds.",
+    "keywords": [
+      "expensive",
+      "costly",
+      "overpriced",
+      "price",
+      "prices",
+      "charge",
+      "charges",
+      "charged",
+      "tax",
+      "fee",
+      "fees",
+      "refund",
+      "refunded",
+      "money",
+      "rs",
+      "rupees"
+    ]
+  },
+  "no_show": {
+    "name": "No-show / late professional",
+    "description": "The professional came late, never came, or was reassigned.",
+    "keywords": [
+      "late",
+      "delay",
+      "delayed",
+      "waiting",
+      "no show",
+      "not reach",
+      "not reached",
+      "didn't reach",
+      "did not reach",
+      "didn't come",
+      "did not come",
+      "never came",
+      "turn up",
+      "reassigned"
+    ]
+  },
+  "service_quality": {
+    "name": "Service quality & damage",
+    "description": "Poor or slow work, damage to property, bad materials, misleading diagnosis, rude behaviour.",
+    "keywords": [
+      "quality",
+      "poor",
+      "slow",
+      "damage",
+      "damaged",
+      "destroyed",
+      "broke",
+      "broken",
+      "dirty",
+      "unprofessional",
+      "misleading",
+      "rude",
+      "chemical",
+      "chemicals"
+    ]
+  },
+  "booking": {
+    "name": "Booking & availability",
+    "description": "No slots, service not available in the area, cancellations, rescheduling problems.",
+    "keywords": [
+      "slot",
+      "slots",
+      "unavailable",
+      "not available",
+      "reschedule",
+      "rescheduled",
+      "cancelled",
+      "canceled",
+      "cancel"
+    ]
+  },
+  "support": {
+    "name": "Customer support",
+    "description": "No reply, no help, complaints not resolved by the support team.",
+    "keywords": [
+      "customer support",
+      "customer care",
+      "customer service",
+      "support",
+      "no response",
+      "no help",
+      "no reply",
+      "helpline",
+      "email",
+      "e-mail"
+    ]
+  },
+  "app": {
+    "name": "App & experience",
+    "description": "Problems with the app or account: can't find services, login or OTP issues, blocked account, crashes.",
+    "keywords": [
+      "app",
+      "website",
+      "login",
+      "otp",
+      "blocked",
+      "account",
+      "home page",
+      "crash",
+      "update"
+    ]
+  },
+  "vague": {
+    "name": "General / vague",
+    "description": "Negative but with no specific problem, e.g. 'tooo bad', 'worst company'.",
+    "keywords": []
+  }
+}

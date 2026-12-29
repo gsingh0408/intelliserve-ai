@@ -1,0 +1,4 @@
+app,reviews,complaint_rate,avg_rating,first,last,reply_rate,median_reply_h
+HomeTriangle,3000,0.146,4.3907,2026-08,2026-12,0.2511,19.4411
+Snabbit,5000,0.2074,4.1004,2026-09,2026-12,0.945,5.6942
+Urban Company,20000,0.3816,3.3757,2026-02,2026-12,0.9311,0.2886

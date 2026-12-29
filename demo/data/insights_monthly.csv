@@ -1,0 +1,21 @@
+app,month,reviews,complaints,avg_rating
+HomeTriangle,2026-08,640,45,4.7094
+HomeTriangle,2026-09,295,171,2.6508
+HomeTriangle,2026-10,690,106,4.3754
+HomeTriangle,2026-11,523,74,4.4111
+HomeTriangle,2026-12,852,42,4.7535
+Snabbit,2026-09,1362,274,4.1278
+Snabbit,2026-10,1709,381,4.048
+Snabbit,2026-11,1185,267,4.0
+Snabbit,2026-12,744,115,4.3306
+Urban Company,2026-02,855,289,3.5333
+Urban Company,2026-03,2174,745,3.5386
+Urban Company,2026-04,2064,978,3.0349
+Urban Company,2026-05,2266,930,3.2736
+Urban Company,2026-06,2000,695,3.515
+Urban Company,2026-07,1863,688,3.4192
+Urban Company,2026-08,2035,811,3.3022
+Urban Company,2026-09,1989,866,3.1664
+Urban Company,2026-10,2294,813,3.4804
+Urban Company,2026-11,1654,560,3.5218
+Urban Company,2026-12,806,258,3.5868

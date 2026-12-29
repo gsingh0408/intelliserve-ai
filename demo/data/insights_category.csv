@@ -1,0 +1,22 @@
+app,category,complaints
+HomeTriangle,app,16
+HomeTriangle,booking,48
+HomeTriangle,no_show,45
+HomeTriangle,pricing,119
+HomeTriangle,service_quality,75
+HomeTriangle,support,63
+HomeTriangle,vague,72
+Snabbit,app,76
+Snabbit,booking,335
+Snabbit,no_show,65
+Snabbit,pricing,157
+Snabbit,service_quality,194
+Snabbit,support,109
+Snabbit,vague,101
+Urban Company,app,427
+Urban Company,booking,1154
+Urban Company,no_show,627
+Urban Company,pricing,1452
+Urban Company,service_quality,1669
+Urban Company,support,1306
+Urban Company,vague,998
