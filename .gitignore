@@ -1,5 +1,5 @@
 # data and generated stores (re-create with the notebooks)
-data/
+/data/
 *.parquet
 *.db
 chroma*/
