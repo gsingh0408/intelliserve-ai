@@ -1,0 +1,16 @@
+# data and generated stores (re-create with the notebooks)
+data/
+*.parquet
+*.db
+chroma*/
+*.npy
+# large / intermediate models
+models/*
+!models/complaint_classifier.joblib
+# third-party documents
+docs/policies/
+# secrets and logs
+.env
+*.log
+__pycache__/
+.ipynb_checkpoints/

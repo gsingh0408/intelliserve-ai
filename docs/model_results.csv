@@ -1,0 +1,7 @@
+model,test_rows,coverage_pct,accuracy_pct,macro_f1
+keyword_rules,297,83.5,41.1,0.367
+tfidf_logreg_v1,297,100.0,68.0,0.639
+tfidf_logreg_v2_word_char,297,100.0,71.4,0.678
+finetuned_distilbert-base-uncased,297,100.0,73.7,0.694
+finetuned_muril-base-cased,297,100.0,69.4,0.639
+embeddings_logreg,297,100.0,68.4,0.64
