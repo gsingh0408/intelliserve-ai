@@ -29,7 +29,7 @@ EXAMPLES = ["Technician never came and they still charged me a cancellation fee.
             "technician nahi aaya aur fee bhi kaat li, paisa wapas chahiye"]
 LLM_READY = bool(os.getenv("GEMINI_API_KEY"))
 
-st.set_page_config(page_title="IntelliServe AI demo", page_icon="📞", layout="wide")
+st.set_page_config(page_title="IntelliServe AI", page_icon="📞", layout="wide")
 
 
 def _usage():
@@ -64,8 +64,8 @@ def load_insights():
             pd.read_csv(d / "insights_category.csv"))
 
 
-st.title("📞 IntelliServe AI — complaint intelligence demo")
-st.caption(f"Portfolio project by Gaurav Singh · trained on public Google Play reviews · [code and evaluation on GitHub]({GITHUB})")
+st.title("📞 IntelliServe AI — Customer Complaint Intelligence")
+st.caption(f"Classify complaints, get AI insights and draft policy-based replies · Built by Gaurav Singh · [View code on GitHub]({GITHUB})")
 if not LLM_READY:
     st.warning("AI features are off (no GEMINI_API_KEY secret). The classifier and insights still work.")
 
