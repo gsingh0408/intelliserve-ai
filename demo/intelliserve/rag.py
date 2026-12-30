@@ -67,7 +67,10 @@ Passages:
 Complaint: {complaint}
 Write only the reply text."""
     reply = llm.call_gemini(prompt)
-    issues = ["promises refund/compensation/timeline"] if re.search(PROMISES, reply, re.I) else []
+    # a timeline/promise is only a problem if the policy passages don't say it (quoting policy is fine)
+    policy_text = " ".join(h["text"] for h in hits).lower()
+    unsupported = [m.group(0) for m in re.finditer(PROMISES, reply, re.I) if m.group(0).lower() not in policy_text]
+    issues = [f"promise not backed by policy: '{unsupported[0]}'"] if unsupported else []
     if re.search(r"non-refundable|not refundable", reply, re.I):
         issues.append("quotes a rule against the customer")
     return {"search_query": query, "reply": reply, "sources": _cited(reply, hits),
