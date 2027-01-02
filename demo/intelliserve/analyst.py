@@ -172,6 +172,8 @@ Evidence:
 {_evidence_text(state["evidence"])}
 Question: {state["question"]}
 Answer:""")
+    if not re.search(r"review|example|say|text", state["question"], re.I):   # drop an unasked "no review texts" note
+        draft = re.sub(r"\s*[^.]*\breview texts?\b[^.]*\.(\s*\[[^\]]*\])?", "", draft, flags=re.I).strip()
     return {"draft": draft, "trace": [f"writer: draft {state.get('revisions', 0) + 1}"]}
 
 
