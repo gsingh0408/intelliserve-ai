@@ -166,7 +166,8 @@ def writer(state):
     fix = "\nA reviewer rejected your previous draft. Fix: " + "; ".join(state["problems"]) if state.get("problems") else ""
     draft = _text(f"""Answer the question using ONLY the evidence. Cite every fact with its ID like [D1] or [P2a].
 Percentages: the statistics store shares as 0-1; present them as percentages. If part of the question is not covered
-by the evidence (for example individual review texts, which this demo does not publish), say so. 2-5 sentences.{fix}
+by the evidence, say so briefly (this demo has no individual review texts: mention that ONLY if the question asks for
+example reviews). 2-5 sentences.{fix}
 Evidence:
 {_evidence_text(state["evidence"])}
 Question: {state["question"]}
@@ -233,7 +234,13 @@ Conversation:
 {convo}
 Latest message: {question}
 Standalone question:""")
-    return re.sub(r"^\s*standalone question:\s*", "", q, flags=re.I).strip() or question
+    q = re.sub(r"^\s*standalone question:\s*", "", q, flags=re.I).strip() or question
+    # guard: a policy question is about the (single) policy, so drop an app name the user did not type
+    low = question.lower()
+    if "polic" in q.lower() and not any(a in low for a in ["urban company", "snabbit", "hometriangle", "home triangle"]):
+        q = re.sub(r"\s*\b(for|of|at|on|by)\s+(urban company|snabbit|hometriangle|home triangle)\b", "", q, flags=re.I)
+        q = re.sub(r"\b(urban company|snabbit|hometriangle|home triangle)('s)?\s+", "", q, flags=re.I)
+    return q
 
 
 def ask(question, history=None):
