@@ -16,7 +16,7 @@ except Exception:
     pass
 from intelliserve import classifier, config  # noqa: E402
 
-MAX_CHARS, SESSION_LLM_LIMIT, DAILY_LLM_LIMIT = 1000, 5, 150
+MAX_CHARS, SESSION_LLM_LIMIT, DAILY_LLM_LIMIT = 1000, 5, 250   # daily limit counts Gemini calls
 USAGE = Path("/tmp/intelliserve_llm_usage.json")
 GITHUB = "https://github.com/gsingh0408/intelliserve-ai"
 APP_COLORS = {"Urban Company": "#257de0", "Snabbit": "#f47230", "HomeTriangle": "#00b894"}
@@ -39,20 +39,20 @@ def _usage():
         return {}
 
 
-def llm_allowed():
+def llm_allowed(cost=1):
     """Per-visitor and shared daily limits, so a public demo can't drain the API quota."""
     if st.session_state.get("llm_calls", 0) >= SESSION_LLM_LIMIT:
         return False, f"Demo limit reached ({SESSION_LLM_LIMIT} AI calls per visit). The free classifier still works."
-    if _usage().get(str(date.today()), 0) >= DAILY_LLM_LIMIT:
+    if _usage().get(str(date.today()), 0) + cost > DAILY_LLM_LIMIT:
         return False, "Today's shared demo limit is used up. Please try again tomorrow."
     return True, ""
 
 
-def count_llm_call():
+def count_llm_call(cost=1):
     st.session_state["llm_calls"] = st.session_state.get("llm_calls", 0) + 1
     today = str(date.today())
     try:
-        USAGE.write_text(json.dumps({today: _usage().get(today, 0) + 1}))
+        USAGE.write_text(json.dumps({today: _usage().get(today, 0) + cost}))
     except OSError:
         pass
 
@@ -69,7 +69,8 @@ st.caption(f"Classify complaints, get AI insights and draft policy-based replies
 if not LLM_READY:
     st.warning("AI features are off (no GEMINI_API_KEY secret). The classifier and insights still work.")
 
-tab_try, tab_policy, tab_insights, tab_about = st.tabs(["🧪 Try a complaint", "📜 Policy Q&A", "📊 Insights", "ℹ️ About"])
+tab_try, tab_analyst, tab_policy, tab_insights, tab_about = st.tabs(
+    ["🧪 Try a complaint", "💬 Ask the analyst", "📜 Policy Q&A", "📊 Insights", "ℹ️ About"])
 
 with tab_try:
     pick = st.selectbox("Pick an example or write your own", ["(write my own)"] + EXAMPLES)
@@ -116,6 +117,52 @@ with tab_try:
                     st.caption("Sources: " + (", ".join(d["sources"]) or "none") + " · the DemoHome policy is fictional")
                 except Exception:
                     st.error("The AI service is busy right now. Please try again in a minute.")
+
+with tab_analyst:
+    st.caption("A team of AI agents (planner → data agent + policy agent → writer → fact-checker) answers from "
+               "**aggregated** review statistics and the **fictional** demo policy. It remembers the conversation, "
+               "so follow-ups like *\"and for Snabbit?\"* work. One question = 1 of your AI calls.")
+    if "analyst_chat" not in st.session_state:
+        st.session_state.analyst_chat = []
+    ex_cols = st.columns(3)
+    examples = ["Which app has the highest complaint rate, and what is its main complaint category?",
+                "Which app replies to complaints the slowest?",
+                "What does the policy say if the professional does not arrive?"]
+    picked = None
+    for col, ex in zip(ex_cols, examples):
+        if col.button(ex, width="stretch", disabled=not LLM_READY):
+            picked = ex
+    for m in st.session_state.analyst_chat:
+        with st.chat_message(m["role"]):
+            st.markdown(m["text"])
+            if m.get("details"):
+                with st.expander("How the team answered"):
+                    st.markdown(m["details"])
+    typed = st.chat_input("Ask about complaint rates, categories, reply times or the policy", disabled=not LLM_READY)
+    question = typed or picked
+    if question:
+        ok, why = llm_allowed(cost=8)
+        if not ok:
+            st.warning(why)
+        else:
+            from intelliserve import analyst
+            history = [{"role": m["role"], "text": m["text"]} for m in st.session_state.analyst_chat]
+            try:
+                with st.spinner("The agent team is working (planning, querying, writing, fact-checking)..."):
+                    res = analyst.ask(question[:MAX_CHARS], history)
+                count_llm_call(cost=res["calls"])
+                status = "✅ approved by the fact-checker" if res["approved"] else "⚠️ not fully verified by the fact-checker"
+                details = (f"**Understood as:** {res['standalone']}\n\n" + "\n".join(f"- {t}" for t in res["trace"]) +
+                           f"\n\n**Evidence used:**\n" + "\n".join(f"- `[{e['id']}]` {e['source']}" for e in res["evidence"]) +
+                           f"\n\n{status} · {res['calls']} AI calls")
+                st.session_state.analyst_chat += [{"role": "user", "text": question},
+                                                  {"role": "assistant", "text": res["answer"], "details": details}]
+                st.rerun()
+            except Exception:
+                st.error("The AI service is busy right now. Please try again in a minute.")
+    if st.session_state.analyst_chat and st.button("Clear conversation"):
+        st.session_state.analyst_chat = []
+        st.rerun()
 
 with tab_policy:
     st.caption("Answers come only from a short **fictional** policy (DemoHome Services). Ask something it doesn't cover to see a refusal.")
@@ -166,9 +213,11 @@ transformers → Gemini LLM extraction → RAG with citations → LangGraph agen
 
 - Classifier: TF-IDF + Logistic Regression, 71.4% accuracy / 0.678 macro F1 on 297 human-adjudicated complaints.
 - LLM output validated with Pydantic, with hallucination checks and reply guardrails. **Every reply is a draft for a human agent.**
+- **Ask the analyst** is a LangGraph multi-agent team: a planner, a data agent (read-only SQL on aggregated statistics),
+  a policy agent, a writer and a fact-checker, with conversation memory and dependency-aware planning.
 - To fit the free hosting tier, this demo retrieves policy text with TF-IDF; the full project uses bge embeddings, ChromaDB and a cross-encoder reranker.
 - The policy is **fictional**, and only aggregated statistics are shown. No review text is published.
-- Limits: {SESSION_LLM_LIMIT} AI calls per visit, {DAILY_LLM_LIMIT} per day in total.
+- Limits: {SESSION_LLM_LIMIT} AI actions per visit, {DAILY_LLM_LIMIT} Gemini calls per day in total.
 
 Code, notebooks and evaluation report: [{GITHUB}]({GITHUB})
 """)
