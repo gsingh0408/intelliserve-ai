@@ -54,6 +54,12 @@ Weakest categories: **app** and **pricing**; these need more training examples o
 | citation rate (answerable) | 100.0% |
 | key fact in answer (answerable) | 100.0% |
 
+## Multi-agent RAG team (notebooks 16-18)
+Supervisor with dependency-aware planning, parallel and sequential SQL / policy / complaint-search agents, a writer and a critic loop (LangGraph).
+On 5 two-part questions, scored by an LLM judge (1-5): completeness 3.4 (single router) vs **4.8** (team),
+groundedness 5.0 vs 5.0, at 2.2 vs 4.8 LLM calls per question.
+The critic caught 6 of 6 planted errors; shared metric definitions made SQL answers identical across 3 runs (they varied before).
+
 ## Agent and API
 - LangGraph router accuracy: 100% (10 labelled questions).
 - Flask API: 5/5 passed; median latency classify 6 ms, analyze 5892 ms, policy answer 7856 ms (almost all of it is the Gemini call).

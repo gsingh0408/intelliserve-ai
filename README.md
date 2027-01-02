@@ -16,7 +16,8 @@ Built in Google Colab with classic ML, deep learning, LLMs, RAG, an agent, a RES
 | Extract structured insights | Gemini + Pydantic-validated JSON (summary, urgency, what the customer wants, next action) with hallucination checks |
 | Answer policy questions with citations | RAG: chunking → bge-small embeddings → ChromaDB → cross-encoder rerank → cited answer or refusal |
 | Draft support replies | RAG-grounded drafts with guardrails; **a human agent approves every reply** |
-| Answer analytics questions | LangGraph agent routing to read-only text-to-SQL, semantic complaint search or policy RAG |
+| Answer analytics questions | **Multi-agent RAG team** (LangGraph): a planner splits the question, SQL / policy / complaint-search agents run in parallel or in sequence, a writer cites every fact and a critic fact-checks it; conversation memory and call tracing |
+| Let anyone try it | Live demo with an **"Ask the analyst"** chat tab that shows the plan, evidence and fact-check behind every answer |
 | Serve it | Flask REST API (validation, API-key auth, error handling, latency header, pytest tests) |
 | Use it | Streamlit dashboard: KPIs, trends, complaint explorer, agent console with approve/reject feedback log |
 
@@ -30,7 +31,7 @@ flowchart LR
     B --> V[(ChromaDB<br/>complaint embeddings)]
     P[Policy documents] --> R[RAG<br/>chunk, embed, rerank]
     G[Gemini LLM] --> X[Extraction + reply drafts]
-    DB --> AG[LangGraph agent]
+    DB --> AG[Multi-agent team<br/>planner, agents, critic]
     V --> AG
     R --> AG
     M --> API[Flask REST API]
@@ -60,6 +61,7 @@ compared with fine-tuned DistilBERT at 73.7% / 0.694 (a gap within test-set nois
 | Hallucination flags | 6.7% |
 | RAG metrics | retrieval hit (answerable) 100.0%, refusal accuracy 100.0%, citation rate (answerable) 100.0%, key fact in answer (answerable) 100.0% (10 questions) |
 | Agent routing accuracy | 100% (10 labelled questions) |
+| Multi-agent team vs single router (completeness, 1-5) | 3.4 → 4.8 at 2.2 → 4.8 LLM calls |
 | API tests | 5/5 passed |
 
 **Business findings from the data**
@@ -75,9 +77,10 @@ _Screenshots: add PNGs to docs/images/ (Cell 8)._
 ```
 src/intelliserve/   config, llm (retries + fallback), classifier, extraction, rag
 api/                Flask app + server with model warm-up
-dashboard/          Streamlit app
+dashboard/          Streamlit app (internal dashboard)
+demo/               public Streamlit demo incl. the multi-agent "Ask the analyst" tab
 tests/              pytest API tests (no LLM calls)
-notebooks/          01 data collection → 14 report, one step per notebook
+notebooks/          01 data collection → 18 multi-agent demo, one step per notebook
 docs/               EVALUATION.md (model card), categories.json, model_results.csv
 models/             complaint_classifier.joblib (production model)
 ```
@@ -112,7 +115,7 @@ approximate reply-time metrics (Play Store gives last-edit time), different date
 
 ## Tech stack
 Python · pandas · SQLite/SQL · scikit-learn · PyTorch · Hugging Face Transformers (DistilBERT, MuRIL) · sentence-transformers ·
-FAISS · ChromaDB · Google Gemini API · Pydantic · LangChain · LangGraph · Flask · pytest · Streamlit · Plotly · Google Colab
+FAISS · ChromaDB · Google Gemini API · Pydantic · LangChain · LangGraph · Flask · pytest · Streamlit · Streamlit Community Cloud · Plotly · Langfuse (optional) · Google Colab
 
 ## Data note
 Reviews are not redistributed in this repo; notebook 01 re-collects them with `google-play-scraper`.
